@@ -1,174 +1,256 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Papelería Nomita{% endblock %}</title>
-    <style>
-        :root {
-            --fondo-papel: #fdfbf7;
-            --azul-tinta: #2b4c65;
-            --texto-grafito: #2d3436;
-            --texto-suave: #636e72;
-            --coral-acento: #ff7675;
-            --amarillo-postit: #ffeaa7;
-            --borde-suave: #dfe6e9;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--fondo-papel);
-            color: var(--texto-grafito);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+/* Paleta de colores - Papelería Nomita */
+:root {
+    --fondo-papel: #fdfbf7;       /* Crema suave tipo hoja bond */
+    --azul-tinta: #2b4c65;        /* Azul tinta para barra superior y títulos */
+    --texto-grafito: #2d3436;     /* Gris oscuro tipo mina de lápiz */
+    --texto-suave: #636e72;       /* Gris secundario */
+    --coral-acento: #ff7675;      /* Coral pastel para detalles */
+    --amarillo-postit: #ffeaa7;   /* Amarillo post-it para hover */
+    --borde-suave: #dfe6e9;
+}
 
-        /* Barra de navegación */
-        header {
-            background-color: var(--azul-tinta);
-            color: #fff;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-        }
-        header h1 { font-size: 22px; }
-        header nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        header nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        header nav a:hover { color: var(--amarillo-postit); }
-        header nav span { color: var(--amarillo-postit); font-weight: bold; font-size: 15px; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* Contenedor y tarjetas */
-        .container { max-width: 1100px; width: 95%; margin: 25px auto; padding: 0 10px; flex: 1; }
-        .card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-            margin-bottom: 20px;
-            border-left: 6px solid var(--coral-acento);
-            overflow-x: auto; /* Evita que las tablas desborden en celular */
-        }
-        .card h1, .card h2, .card h3 { color: var(--azul-tinta); margin-bottom: 10px; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-papel);
+    color: var(--texto-grafito);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
-        /* Botones */
-        .btn {
-            display: inline-block; padding: 10px 16px; border-radius: 6px;
-            text-decoration: none; color: #fff; font-weight: bold; border: none;
-            cursor: pointer; font-size: 14px; margin: 3px 2px; text-align: center;
-        }
-        .btn:hover { opacity: 0.9; }
-        .btn-primary { background-color: #2b4c65; }
-        .btn-success { background-color: #10ac84; }
-        .btn-danger  { background-color: #ee5253; }
-        .btn-warning { background-color: #feca57; color: #2d3436; }
-        .btn-secondary { background-color: #8395a7; }
+/* Barra de navegación superior */
+header {
+    background-color: var(--azul-tinta);
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
 
-        /* Tablas */
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; min-width: 400px; }
-        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--borde-suave); }
-        th { background-color: #f4f1ea; color: var(--azul-tinta); }
+header h1 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
 
-        /* Mensajes y formularios */
-        .messages { list-style: none; margin-bottom: 15px; }
-        .messages li { padding: 12px; border-radius: 6px; margin-bottom: 8px; font-weight: bold; }
-        .messages .success { background: #dcfce7; color: #166534; }
-        .messages .error   { background: #fee2e2; color: #991b1b; }
-        .form-control {
-            width: 100%; padding: 10px; margin-bottom: 12px;
-            border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; /* Evita zoom automático en iPhone */
-        }
-        .form-check-input { margin-right: 8px; }
-        form label { font-weight: bold; display: block; margin-bottom: 4px; color: var(--azul-tinta); }
-        form p { margin-bottom: 12px; }
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        footer {
-            text-align: center; padding: 20px; color: var(--texto-suave);
-            font-size: 13px; border-top: 1px solid var(--borde-suave); background-color: #fff;
-        }
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
 
-        /* Ajustes específicos para pantallas de celular (menores a 650px) */
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                padding: 15px;
-                text-align: center;
-            }
-            header h1 {
-                font-size: 20px;
-            }
-            header nav {
-                justify-content: center;
-                gap: 10px 14px;
-            }
-            header nav a, header nav span {
-                font-size: 14px;
-            }
-            .container {
-                width: 100%;
-                margin: 15px auto;
-                padding: 0 12px;
-            }
-            .card {
-                padding: 15px;
-            }
-            .btn {
-                width: 100%; /* Botones a ancho completo en celular para tocarlos fácil */
-                margin: 4px 0;
-            }
-            td .btn {
-                width: auto; /* Mantiene compactos los botones dentro de tablas (Editar/Eliminar) */
-                padding: 6px 10px;
-                font-size: 12px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>✏️ Papelería Nomita</h1>
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'lista_productos' %}">Productos</a>
-            <a href="{% url 'lista_categorias' %}">Categorías</a>
-            {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <span>👤 {{ user.username }}</span>
-                <a href="{% url 'logout' %}">Cerrar sesión</a>
-            {% else %}
-                <a href="{% url 'login' %}">Iniciar sesión</a>
-            {% endif %}
-        </nav>
-    </header>
+header nav a:hover {
+    color: var(--amarillo-postit);
+}
 
-    <div class="container">
-        {% if messages %}
-            <ul class="messages">
-                {% for message in messages %}
-                    <li class="{{ message.tags }}">{{ message }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
+header nav span {
+    color: var(--amarillo-postit);
+    font-weight: bold;
+    font-size: 15px;
+}
 
-        {% block content %}{% endblock %}
-    </div>
+/* Contenedor principal y tarjetas */
+.container {
+    max-width: 1100px;
+    width: 95%;
+    margin: 25px auto;
+    padding: 0 15px;
+    flex: 1;
+}
 
-    <footer>
-        Papelería Nomita - Software que Crece con tu Negocio &copy; {% now "Y" %}
-    </footer>
-</body>
-</html>
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+    border-left: 6px solid var(--coral-acento);
+    overflow-x: auto; /* Permite deslizar tablas horizontalmente en celular */
+}
+
+.card h1, .card h2, .card h3 {
+    color: var(--azul-tinta);
+    margin-bottom: 10px;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 3px 2px;
+    text-align: center;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-primary   { background-color: #2b4c65; }
+.btn-success   { background-color: #10ac84; }
+.btn-danger    { background-color: #ee5253; }
+.btn-warning   { background-color: #feca57; color: #2d3436; }
+.btn-secondary { background-color: #8395a7; }
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 450px; /* Mantiene legibles las columnas en pantallas chicas */
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+th {
+    background-color: #f4f1ea;
+    color: var(--azul-tinta);
+}
+
+tr:hover {
+    background-color: #fffdf9;
+}
+
+/* Mensajes de alerta */
+.messages {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.messages li {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.messages .success {
+    background: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #16a34a;
+}
+
+.messages .error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #dc2626;
+}
+
+/* Formularios */
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px; /* Evita el zoom automático en celulares al escribir */
+    background-color: #fff;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--azul-tinta);
+}
+
+.form-check-input {
+    margin-right: 8px;
+}
+
+form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--azul-tinta);
+}
+
+form p {
+    margin-bottom: 12px;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    border-top: 1px solid var(--borde-suave);
+    background-color: #fff;
+}
+
+/* =========================================================
+   REGLAS RESPONSIVAS PARA TABLETS Y CELULARES
+   ========================================================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header nav {
+        justify-content: center;
+        gap: 10px 14px;
+    }
+
+    header nav a,
+    header nav span {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 100%;
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    /* Botones a ancho completo en celular para tocarlos fácilmente */
+    .btn {
+        width: 100%;
+        margin: 4px 0;
+    }
+
+    /* Mantiene compactos los botones dentro de las tablas (Editar / Eliminar) */
+    td .btn {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
