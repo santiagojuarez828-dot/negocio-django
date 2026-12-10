@@ -1,109 +1,162 @@
-/* Variables de color para Papelería Nomita */
+/* Paleta de colores - Papelería Nomita */
 :root {
-  --fondo-papel: #fdfbf7;       /* Color crema suave tipo hoja de papel */
-  --barra-nav: #2b4c65;         /* Azul tinta elegante */
-  --texto-principal: #2d3436;   /* Gris carbón (como mina de lápiz) */
-  --texto-secundario: #636e72;  /* Gris suave */
-  --acento-coral: #ff7675;      /* Coral cálido para detalles y hover */
-  --acento-amarillo: #ffeaa7;   /* Amarillo post-it */
-  --tarjeta-fondo: #ffffff;
-  --borde-suave: #dfe6e9;
+    --fondo-papel: #fdfbf7;       /* Crema suave tipo hoja bond */
+    --azul-tinta: #2b4c65;        /* Azul tinta para barra superior y títulos */
+    --texto-grafito: #2d3436;     /* Gris oscuro tipo mina de lápiz */
+    --texto-suave: #636e72;       /* Gris secundario */
+    --coral-acento: #ff7675;      /* Coral pastel para detalles */
+    --amarillo-postit: #ffeaa7;   /* Amarillo post-it para hover */
+    --borde-suave: #dfe6e9;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  background-color: var(--fondo-papel);
-  color: var(--texto-principal);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-papel);
+    color: var(--texto-grafito);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Barra de navegación superior */
+/* Barra superior */
 header {
-  background-color: var(--barra-nav);
-  color: #ffffff;
-  padding: 1rem 2.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    background-color: var(--azul-tinta);
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.logo {
-  font-size: 1.4rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+header h1 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
 }
 
-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  margin-left: 1.5rem;
-  font-size: 0.95rem;
-  transition: color 0.2s ease;
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.2s ease;
 }
 
-nav a:hover {
-  color: var(--acento-amarillo);
+header nav a:hover {
+    color: var(--amarillo-postit);
 }
 
-/* Contenedor principal */
-main {
-  max-width: 900px;
-  width: 90%;
-  margin: 2.5rem auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+header nav span {
+    margin-left: 20px;
+    color: var(--amarillo-postit);
+    font-weight: bold;
 }
 
-/* Tarjetas de contenido */
+/* Contenedor y tarjetas del dashboard */
+.container {
+    max-width: 1100px;
+    width: 95%;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
 .card {
-  background-color: var(--tarjeta-fondo);
-  border-radius: 10px;
-  padding: 1.8rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-  border-left: 6px solid var(--acento-coral);
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+    border-left: 6px solid var(--coral-acento);
 }
 
-/* Tarjeta de bienvenida destacada */
-.card.bienvenida {
-  border-left: 6px solid var(--barra-nav);
-  background: linear-gradient(to right, #ffffff, #fffdf5);
+.card h1, .card h2, .card h3 {
+    color: var(--azul-tinta);
+    margin-bottom: 10px;
 }
 
-.card h1, .card h2 {
-  color: var(--barra-nav);
-  margin-bottom: 0.5rem;
+/* Botones de tu dashboard */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 2px;
+    transition: opacity 0.2s ease, transform 0.1s ease;
 }
 
-.card p, .card li {
-  color: var(--texto-secundario);
-  font-size: 0.95rem;
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
 }
 
-.card ul {
-  margin-left: 1.2rem;
-  margin-top: 0.5rem;
+.btn-primary { background-color: #2b4c65; }   /* Azul tinta */
+.btn-success { background-color: #10ac84; }   /* Verde menta vibrante */
+.btn-danger  { background-color: #ee5253; }   /* Rojo marcador */
+.btn-warning { background-color: #feca57; color: #2d3436; } /* Amarillo subrayador */
+.btn-secondary { background-color: #8395a7; } /* Gris goma */
+
+/* Tablas del dashboard */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
 }
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+th {
+    background-color: #f4f1ea; /* Tono papel kraft claro */
+    color: var(--azul-tinta);
+}
+
+tr:hover {
+    background-color: #fffdf9;
+}
+
+/* Mensajes de alerta de Django */
+.messages { list-style: none; margin-bottom: 15px; }
+.messages li { padding: 12px; border-radius: 6px; margin-bottom: 8px; font-weight: bold; }
+.messages .success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+.messages .error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+
+/* Formularios */
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--azul-tinta);
+}
+
+.form-check-input { margin-right: 8px; }
+form label { font-weight: bold; display: block; margin-bottom: 4px; color: var(--azul-tinta); }
+form p { margin-bottom: 12px; }
 
 /* Pie de página */
 footer {
-  text-align: center;
-  padding: 1.5rem;
-  color: var(--texto-secundario);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--borde-suave);
-  background-color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    border-top: 1px solid var(--borde-suave);
+    background-color: #fff;
 }
-
