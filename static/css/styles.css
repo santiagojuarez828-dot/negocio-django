@@ -7,6 +7,7 @@
     --coral-acento: #ff7675;      /* Coral pastel para detalles */
     --amarillo-postit: #ffeaa7;   /* Amarillo post-it para hover */
     --borde-suave: #dfe6e9;
+    --space: 16px;                /* Espaciado base */
 }
 
 * {
@@ -25,31 +26,27 @@ body {
 }
 
 /* Barra de navegación superior */
-header {
+.site-header {
     background-color: var(--azul-tinta);
     color: #fff;
     padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-header h1 {
-    font-size: 22px;
-    letter-spacing: 0.5px;
-}
-
-header nav {
+.site-header nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
 }
 
-header nav a {
+.site-header nav .logo {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-right: auto;
+}
+
+.site-header nav a {
     color: #fff;
     text-decoration: none;
     font-weight: bold;
@@ -57,23 +54,42 @@ header nav a {
     transition: color 0.2s ease;
 }
 
-header nav a:hover {
+.site-header nav a:hover {
     color: var(--amarillo-postit);
 }
 
-header nav span {
+.site-header nav span {
     color: var(--amarillo-postit);
     font-weight: bold;
     font-size: 15px;
 }
 
-/* Contenedor principal y tarjetas */
+/* Contenedor principal, encabezados de página y tarjetas */
 .container {
     max-width: 1100px;
     width: 95%;
     margin: 25px auto;
     padding: 0 15px;
     flex: 1;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space);
+    margin-bottom: var(--space);
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    color: var(--azul-tinta);
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .card {
@@ -83,7 +99,7 @@ header nav span {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
     margin-bottom: 20px;
     border-left: 6px solid var(--coral-acento);
-    overflow-x: auto; /* Permite deslizar tablas horizontalmente en celular */
+    overflow-x: auto;
 }
 
 .card h1, .card h2, .card h3 {
@@ -123,7 +139,8 @@ table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
-    min-width: 450px; /* Mantiene legibles las columnas en pantallas chicas */
+    min-width: 450px;
+    background-color: #fff;
 }
 
 th, td {
@@ -147,20 +164,20 @@ tr:hover {
     margin-bottom: 15px;
 }
 
-.messages li {
+.message {
     padding: 12px;
     border-radius: 6px;
     margin-bottom: 8px;
     font-weight: bold;
 }
 
-.messages .success {
+.message.success {
     background: #dcfce7;
     color: #166534;
     border-left: 4px solid #16a34a;
 }
 
-.messages .error {
+.message.error {
     background: #fee2e2;
     color: #991b1b;
     border-left: 4px solid #dc2626;
@@ -173,7 +190,7 @@ tr:hover {
     margin-bottom: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
-    font-size: 16px; /* Evita el zoom automático en celulares al escribir */
+    font-size: 16px;
     background-color: #fff;
 }
 
@@ -198,7 +215,7 @@ form p {
 }
 
 /* Pie de página */
-footer {
+.site-footer {
     text-align: center;
     padding: 20px;
     color: var(--texto-suave);
@@ -207,28 +224,105 @@ footer {
     background-color: #fff;
 }
 
+/* Solo visible al imprimir */
+.print-only {
+    display: none;
+}
+
+/* =========================================================
+   REGLAS DE IMPRESIÓN
+   ========================================================= */
+@media print {
+    .site-header,
+    .site-footer,
+    .actions,
+    .btn,
+    .messages,
+    nav,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    table {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+        font-size: 11pt;
+    }
+
+    th, td {
+        border: 1px solid #000 !important;
+        padding: 0.4rem !important;
+    }
+
+    th {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+    }
+
+    tr, img {
+        page-break-inside: avoid;
+    }
+
+    h1 {
+        font-size: 16pt;
+        margin-bottom: 1rem;
+        color: #000 !important;
+    }
+
+    .print-only {
+        display: block;
+        margin-bottom: 1rem;
+    }
+}
+
 /* =========================================================
    REGLAS RESPONSIVAS PARA TABLETS Y CELULARES
    ========================================================= */
 @media (max-width: 768px) {
-    header {
-        flex-direction: column;
+    .site-header {
         padding: 15px;
         text-align: center;
     }
 
-    header h1 {
-        font-size: 20px;
-    }
-
-    header nav {
+    .site-header nav {
+        flex-direction: column;
         justify-content: center;
         gap: 10px 14px;
     }
 
-    header nav a,
-    header nav span {
+    .site-header nav .logo {
+        font-size: 20px;
+        margin-right: 0;
+    }
+
+    .site-header nav a:not(.logo),
+    .site-header nav span {
         font-size: 14px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .actions {
+        flex-direction: column;
     }
 
     .container {
@@ -241,13 +335,11 @@ footer {
         padding: 15px;
     }
 
-    /* Botones a ancho completo en celular para tocarlos fácilmente */
     .btn {
         width: 100%;
         margin: 4px 0;
     }
 
-    /* Mantiene compactos los botones dentro de las tablas (Editar / Eliminar) */
     td .btn {
         width: auto;
         padding: 6px 10px;
