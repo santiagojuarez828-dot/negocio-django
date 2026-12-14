@@ -13,10 +13,11 @@
             <a href="{% url 'inicio' %}" class="logo">Papelería Nomita</a>
             
             {% if user.is_authenticated %}
-                <a href="{% url 'inicio' %}">Dashboard</a>
-                <a href="{% url 'producto_list' %}">Productos</a>
-                <a href="{% url 'categoria_list' %}">Categorías</a>
-                <a href="{% url 'cliente_list' %}">Clientes</a>
+                <a href="{% url 'inicio' %}">Inicio</a>
+                {# Descomenta y ajusta estos nombres según tu archivo tienda/urls.py #}
+                {# <a href="{% url 'producto_list' %}">Productos</a> #}
+                {# <a href="{% url 'categoria_list' %}">Categorías</a> #}
+                {# <a href="{% url 'cliente_list' %}">Clientes</a> #}
                 
                 <span>Hola, {{ user.username }}</span>
                 <a href="{% url 'logout' %}">Salir</a>
@@ -35,7 +36,6 @@
             </ul>
         {% endif %}
 
-        <!-- Encabezado de página con botón de imprimir global -->
         {% block header_content %}
         <div class="page-header">
             <h1>{% block page_title %}{% endblock %}</h1>
@@ -48,7 +48,6 @@
         </div>
         {% endblock %}
 
-        <!-- Encabezado que aparece únicamente al imprimir -->
         <div class="print-only">
             <h2>{% block print_title %}Reporte — Papelería Nomita{% endblock %}</h2>
             <p>Generado el {% now "d/m/Y H:i" %} — Papelería Nomita</p>
