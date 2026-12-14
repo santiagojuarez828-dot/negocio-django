@@ -13,11 +13,10 @@
             <a href="{% url 'inicio' %}" class="logo">Papelería Nomita</a>
             
             {% if user.is_authenticated %}
-                <a href="{% url 'inicio' %}">Inicio</a>
-                {# Descomenta y ajusta estos nombres según tu archivo tienda/urls.py #}
-                {# <a href="{% url 'producto_list' %}">Productos</a> #}
-                {# <a href="{% url 'categoria_list' %}">Categorías</a> #}
-                {# <a href="{% url 'cliente_list' %}">Clientes</a> #}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'lista_productos' %}">Productos</a>
+                <a href="{% url 'lista_categorias' %}">Categorías</a>
+                <a href="{% url 'lista_clientes' %}">Clientes</a>
                 
                 <span>Hola, {{ user.username }}</span>
                 <a href="{% url 'logout' %}">Salir</a>
@@ -35,23 +34,6 @@
                 {% endfor %}
             </ul>
         {% endif %}
-
-        {% block header_content %}
-        <div class="page-header">
-            <h1>{% block page_title %}{% endblock %}</h1>
-            <div class="actions no-print">
-                {% block page_actions %}{% endblock %}
-                <button type="button" class="btn btn-secondary" onclick="window.print()">
-                    🖨 Imprimir
-                </button>
-            </div>
-        </div>
-        {% endblock %}
-
-        <div class="print-only">
-            <h2>{% block print_title %}Reporte — Papelería Nomita{% endblock %}</h2>
-            <p>Generado el {% now "d/m/Y H:i" %} — Papelería Nomita</p>
-        </div>
 
         {% block content %}{% endblock %}
     </main>
